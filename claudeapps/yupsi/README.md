@@ -2,7 +2,7 @@
 
 A mobile web app that listens for sighs and answers them with a mindful breath.
 
-Live at **https://akitson.github.io/yupsi/**
+Live at **https://akitson.github.io/claudeapps/yupsi/**
 
 ## How it works
 
@@ -54,7 +54,7 @@ off — the browser's noise suppression treats a breath as noise and removes it.
 
 The breath sounds are synthesised (filtered noise with a swept band-pass and a
 breath-shaped envelope), so the app ships with no audio binaries. To use a real
-recording instead, drop an MP3 at `yupsi/assets/breath.mp3`. It is picked up
+recording instead, drop an MP3 at `claudeapps/yupsi/assets/breath.mp3`. It is picked up
 automatically if it loads, and ignored if it doesn't. Match the timing above
 (two cycles, ~24 s) so it stays in step with the on-screen cues.
 
@@ -77,7 +77,9 @@ hand: `yupsi.runMoment('figure')`.
 
 `.github/workflows/pages.yml` publishes the whole repository to GitHub Pages on
 every push to `master`, so this app and the pages already at the root are served
-from the same site. The workflow uses `actions/configure-pages` with
+from the same site. The app lives under `claudeapps/`, well away from the files
+at the root, and every path inside it is relative, so the folder can be moved
+again without touching the code. The workflow uses `actions/configure-pages` with
 `enablement: true`, which switches the Pages source to GitHub Actions on the
 first run — no settings change needed.
 
@@ -94,7 +96,7 @@ first run — no settings change needed.
 ## Layout
 
 ```
-yupsi/
+claudeapps/yupsi/
   index.html              menu, session and moment overlay markup
   styles.css
   js/app.js               screens, session lifecycle, wake lock
