@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>y u ψ</title>
+<meta name="description" content="Leave it open, and it listens for your sighs — then offers you a mindful breath.">
+<meta name="theme-color" content="#080c18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="y u ψ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="menu">
+
+<canvas id="waves" aria-hidden="true"></canvas>
+
+<!-- Main menu -->
+<main id="screen-menu" class="screen is-active">
+  <div class="stack">
+    <h1 class="wordmark">y u <span class="psi">ψ</span></h1>
+    <p class="tagline">why waste your breath on a sigh<br>when you can take a mindful breath?</p>
+
+    <button id="start-session" class="btn btn-primary" type="button">start session</button>
+
+    <p class="hint">
+      Leave this open and the microphone listens for a sigh. When it hears one,
+      you get a moment to breathe. Nothing is recorded, stored or sent anywhere —
+      the sound never leaves your device.
+    </p>
+
+    <div class="field">
+      <label for="sensitivity">Listening sensitivity</label>
+      <select id="sensitivity">
+        <option value="low">Low — quiet room, obvious sighs</option>
+        <option value="medium">Medium</option>
+        <option value="high">High — catches softer sighs</option>
+      </select>
+    </div>
+
+    <button id="preview-moment" class="btn btn-quiet" type="button">preview a moment</button>
+
+    <div id="error" class="error" role="alert" hidden>
+      <p id="error-text"></p>
+      <button id="retry" class="btn btn-quiet" type="button">try again</button>
+    </div>
+  </div>
+</main>
+
+<!-- Listening session -->
+<main id="screen-session" class="screen">
+  <header class="session-head">
+    <span class="wordmark wordmark-small">y u <span class="psi">ψ</span></span>
+  </header>
+
+  <div class="session-body">
+    <div class="listening-mark" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">listening…</p>
+    <p id="sigh-count" class="count">no sighs yet</p>
+  </div>
+
+  <footer class="session-foot">
+    <button id="end-session" class="btn btn-ghost" type="button">end session</button>
+  </footer>
+</main>
+
+<!-- Mindfulness moment -->
+<div id="moment" class="moment" hidden>
+  <div class="moment-inner">
+
+    <section class="panel" data-panel="audio" hidden>
+      <div class="orb" data-orb aria-hidden="true"></div>
+      <p class="panel-note">follow the breath you hear</p>
+    </section>
+
+    <section class="panel" data-panel="figure" hidden>
+      <svg class="figure" viewBox="0 0 220 230" role="img"
+           aria-label="A person breathing slowly in and out">
+        <defs>
+          <linearGradient id="ringStroke" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7ff0dd"/>
+            <stop offset="100%" stop-color="#a99bff"/>
+          </linearGradient>
+          <linearGradient id="bodyFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9ef4e5"/>
+            <stop offset="100%" stop-color="#8d84f2"/>
+          </linearGradient>
+          <!-- Dissolves the torso into the background instead of cutting it
+               off square at the bottom of the frame. -->
+          <linearGradient id="fadeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0.66" stop-color="#fff"/>
+            <stop offset="1" stop-color="#000"/>
+          </linearGradient>
+          <mask id="fadeOut">
+            <rect width="220" height="230" fill="url(#fadeGrad)"/>
+          </mask>
+        </defs>
+
+        <circle data-figure-ring cx="110" cy="112" r="78" fill="none"
+                stroke="url(#ringStroke)" stroke-width="1.5" opacity="0.2"/>
+
+        <g mask="url(#fadeOut)">
+          <g data-figure-head>
+            <circle cx="110" cy="54" r="21" fill="url(#bodyFill)"/>
+          </g>
+          <g data-figure-body>
+            <path d="M110 82
+                     C 136 82, 152 97, 160 123
+                     C 168 149, 172 190, 174 230
+                     L 46 230
+                     C 48 190, 52 149, 60 123
+                     C 68 97, 84 82, 110 82 Z"
+                  fill="url(#bodyFill)"/>
+          </g>
+        </g>
+      </svg>
+      <p class="panel-note">breathe with them</p>
+    </section>
+
+    <section class="panel" data-panel="words" hidden>
+      <p class="words" data-words></p>
+    </section>
+
+    <p class="cue" data-cue></p>
+    <div class="moment-foot">
+      <span class="countdown" data-countdown aria-hidden="true"></span>
+      <button id="moment-done" class="btn btn-ghost" type="button">back to listening</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
